@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ThS. Nguyễn Tấn Đạt — Công nghệ Sinh học Nông nghiệp</title>
+  <meta name="description" content="Trang cá nhân ThS. Nguyễn Tấn Đạt — Nghiên cứu viên Công nghệ Sinh học Nông nghiệp. Nghiên cứu, dự án, blog, CV và liên hệ.">
+
+  <style>
+    /* ====== Palette & Base ====== */
+    :root{
+      --green:#6dbf45; /* chủ đạo */
+      --green-dark:#4a8f33;
+      --earth:#c7a27c;
+      --bg:#ffffff;
+      --muted:#6b7280;
+      --card:#f7faf5;
+      --radius:12px;
+      --max-width:1100px;
+      --container-padding:20px;
+      --shadow: 0 6px 18px rgba(20,20,20,0.06);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; color:#0f172a; background:linear-gradient(180deg,#fbfdf9, #ffffff);}
+    a{color:var(--green-dark); text-decoration:none}
+
+    /* ====== Layout ====== */
+    .wrap{max-width:var(--max-width);margin:28px auto;padding:var(--container-padding)}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:52px;height:52px;border-radius:10px;background:linear-gradient(135deg,var(--green),var(--earth));display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
+    nav{display:flex;gap:14px;align-items:center}
+    nav a{padding:8px 10px;border-radius:8px;font-size:15px}
+    nav a.cta{background:var(--green);color:#fff}
+
+    /* hero */
+    .hero{display:grid;grid-template-columns:1fr 360px;gap:30px;align-items:center;margin-top:22px}
+    .hero-left h1{font-size:28px;margin:0}
+    .hero-left p{color:var(--muted);margin:12px 0 18px}
+    .hero-actions{display:flex;gap:12px}
+    .btn{background:var(--green);color:white;padding:10px 14px;border-radius:10px;border:none;cursor:pointer}
+    .btn.ghost{background:transparent;color:var(--green-dark);border:1.5px solid var(--green)}
+
+    .card{background:var(--card);padding:18px;border-radius:var(--radius);box-shadow:var(--shadow)}
+    .portrait{width:100%;height:320px;border-radius:10px;background-image:linear-gradient(180deg,#eef9ec,#ffffff);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:14px}
+
+    /* sections */
+    section{margin-top:26px}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .research-list,.project-list,.blog-list{display:grid;gap:12px}
+    .research-item{padding:12px;border-radius:10px;background:white;border:1px solid #eef3ea}
+
+    /* skills badges */
+    .badges{display:flex;flex-wrap:wrap;gap:8px}
+    .badge{background:#fff;padding:8px 10px;border-radius:999px;border:1px solid #e6efe6;font-size:14px}
+
+    footer{margin-top:36px;padding:18px 0;color:var(--muted);font-size:14px;text-align:center}
+
+    /* contact form */
+    form{display:grid;gap:10px}
+    input,textarea{padding:10px;border-radius:8px;border:1px solid #dfe9dc;font-size:15px}
+    textarea{min-height:120px;resize:vertical}
+
+    /* responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr;}
+      .portrait{height:260px}
+      .grid-3{grid-template-columns:1fr}
+      .grid-2{grid-template-columns:1fr}
+      nav{display:none}
+      header{align-items:flex-start}
+    }
+
+    /* small tweaks */
+    .meta{color:var(--muted);font-size:13px}
+    .muted{color:var(--muted)}
+    .pill{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(107,114,128,0.08);font-size:13px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">NT</div>
+        <div>
+          <div style="font-weight:700">ThS. Nguyễn Tấn Đạt</div>
+          <div class="meta">Nghiên cứu viên — Công nghệ Sinh học Nông nghiệp</div>
+        </div>
+      </div>
+
+      <nav>
+        <a href="#about">Giới thiệu</a>
+        <a href="#research">Nghiên cứu</a>
+        <a href="#projects">Dự án</a>
+        <a href="#blog">Blog</a>
+        <a href="#skills">Kỹ năng</a>
+        <a href="#contact" class="cta">Liên hệ</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <div class="hero">
+        <div class="hero-left">
+          <h1>ThS. Nguyễn Tấn Đạt</h1>
+          <p>Chuyên gia nghiên cứu Công nghệ Sinh học Nông nghiệp — tập trung vào công nghệ mô thực vật, vi sinh nông nghiệp, phân tử sinh học và các giải pháp bền vững cho nông nghiệp.</p>
+
+          <div class="hero-actions">
+            <a class="btn" href="#research">Xem công trình</a>
+            <a class="btn ghost" href="#contact">Gửi liên hệ</a>
+            <a class="btn" style="background:var(--earth);" href="assets/Nguyen_Tan_Dat_CV.pdf" download> Tải CV (PDF)</a>
+          </div>
+
+          <div style="margin-top:16px;color:var(--muted);font-size:14px">Kỹ năng chính: <span class="pill">PCR</span> <span class="pill">Nuôi cấy mô</span> <span class="pill">Phân tích DNA/RNA</span></div>
+        </div>
+
+        <aside class="card">
+          <div class="portrait">Ảnh chân dung (thêm ảnh thực tế vào vị trí này)</div>
+
+          <div style="margin-top:12px">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div style="font-weight:700">Thông tin nhanh</div>
+              <div class="meta">Đang hoạt động</div>
+            </div>
+            <div style="margin-top:8px;font-size:14px;color:var(--muted)">Thạc sĩ Công nghệ Sinh học Nông nghiệp — Tập trung vào các giải pháp sinh học cho nông nghiệp bền vững.</div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- ABOUT -->
+      <section id="about">
+        <div class="card">
+          <h2>Giới thiệu</h2>
+          <p>ThS. Nguyễn Tấn Đạt là nghiên cứu viên chuyên ngành Công nghệ Sinh học Nông nghiệp. Nghiên cứu tập trung vào: công nghệ mô thực vật, vi sinh vật nông nghiệp, phân tích phân tử (DNA/RNA) và ứng dụng enzyme trong xử lý sinh học. Mục tiêu nghiên cứu là đưa các giải pháp công nghệ cao vào ứng dụng thực tiễn để tăng năng suất và bền vững cho nông nghiệp Việt Nam.</p>
+
+          <div style="display:flex;gap:18px;margin-top:12px;flex-wrap:wrap">
+            <a class="btn" href="#projects">Dự án tiêu biểu</a>
+            <a class="btn ghost" href="mailto:your-email@example.com">Email: your-email@example.com</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- RESEARCH -->
+      <section id="research">
+        <h2 style="margin-bottom:8px">Nghiên cứu & Bài báo</h2>
+        <div class="research-list">
+          <div class="research-item">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div style="font-weight:700">Ứng dụng vi khuẩn cố định đạm trong cải thiện sinh trưởng cây họ đậu</div>
+              <div class="meta">Tạp chí Khoa học Nông nghiệp — 2023</div>
+            </div>
+            <p class="muted">Tóm tắt: Nghiên cứu phân lập, đánh giá hiệu quả các chủng vi khuẩn cố định đạm... (thêm link PDF nếu có).</p>
+          </div>
+
+          <div class="research-item">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div style="font-weight:700">Tối ưu hóa quy trình nuôi cấy mô chuối</div>
+              <div class="meta">Journal of Biotechnology — 2024</div>
+            </div>
+            <p class="muted">Tóm tắt: Nghiên cứu tập trung vào điều kiện môi trường, chất dinh dưỡng và hoocmon thực vật để nâng cao tỷ lệ sống...</p>
+          </div>
+
+          <div class="research-item">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div style="font-weight:700">Hoạt tính enzyme cellulase từ chủng vi sinh vật vùng đất phèn</div>
+              <div class="meta">Tạp chí Sinh học Việt Nam — 2022</div>
+            </div>
+            <p class="muted">Tóm tắt: Phân lập chất xúc tác enzyme từ vi sinh vật địa phương có tiềm năng ứng dụng trong phân hủy chất nền nông nghiệp.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROJECTS -->
+      <section id="projects">
+        <h2>Dự án</h2>
+        <div class="grid-3" style="margin-top:8px">
+          <div class="card">
+            <h3>Ứng dụng công nghệ mô nhân giống sạch bệnh</h3>
+            <p class="muted">Mục tiêu: Phát triển quy trình nhân giống sạch bệnh cho giống chuối thương mại. Vai trò: trưởng nhóm kỹ thuật.</p>
+          </div>
+
+          <div class="card">
+            <h3>Chế phẩm vi sinh tăng trưởng cây trồng</h3>
+            <p class="muted">Mô tả: Phát triển chế phẩm PGPR thử nghiệm trên cây họ đậu để nâng cao khả năng hấp thu dinh dưỡng.</p>
+          </div>
+
+          <div class="card">
+            <h3>Ứng dụng chỉ thị phân tử trong chọn lọc giống chịu mặn</h3>
+            <p class="muted">Mô tả: Sử dụng marker phân tử để sàng lọc dòng cây có khả năng chịu mặn cao.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- BLOG -->
+      <section id="blog">
+        <h2>Blog & Tin tức</h2>
+        <div class="blog-list" style="margin-top:8px">
+          <div class="card">
+            <h4>PCR là gì? Ứng dụng trong nông nghiệp hiện đại</h4>
+            <div class="meta">15 Tháng 4, 2025 — ThS. Nguyễn Tấn Đạt</div>
+            <p class="muted">Bài viết hướng dẫn cơ bản về nguyên lý PCR, thiết bị, và lưu ý khi ứng dụng trong khảo sát giống cây trồng.</p>
+          </div>
+
+          <div class="card">
+            <h4>Vi sinh vật có lợi – Chìa khóa cho nông nghiệp bền vững</h4>
+            <div class="meta">10 Tháng 11, 2024 — ThS. Nguyễn Tấn Đạt</div>
+            <p class="muted">Đánh giá các chế phẩm sinh học trên thị trường và phương pháp kiểm định hiệu quả.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SKILLS & AWARDS -->
+      <section id="skills">
+        <h2>Kỹ năng & Giải thưởng</h2>
+        <div class="card" style="margin-top:8px">
+          <div style="display:flex;gap:18px;flex-wrap:wrap;align-items:center">
+            <div style="flex:1">
+              <h4>Kỹ năng phòng thí nghiệm</h4>
+              <div class="badges" style="margin-top:8px">
+                <span class="badge">PCR</span>
+                <span class="badge">RT-PCR</span>
+                <span class="badge">Nuôi cấy mô</span>
+                <span class="badge">Phân lập vi sinh</span>
+                <span class="badge">Giải trình tự DNA</span>
+                <span class="badge">Phân tích enzyme</span>
+              </div>
+            </div>
+            <div style="min-width:220px">
+              <h4>Giải thưởng & Chứng nhận</h4>
+              <ul style="margin:6px 0 0 18px;color:var(--muted)">
+                <li>Chứng nhận Kỹ thuật PCR nâng cao (2024)</li>
+                <li>Giải Ba Hội nghị Khoa học trẻ (2023)</li>
+                <li>Chứng nhận Nghiên cứu viên Vi sinh Nông nghiệp (2024)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact">
+        <h2>Liên hệ</h2>
+        <div class="grid-2" style="margin-top:8px">
+          <div class="card">
+            <h4>Gửi tin nhắn</h4>
+            <form id="contactForm" onsubmit="return handleSubmit(event)">
+              <input id="name" type="text" placeholder="Họ và tên" required>
+              <input id="email" type="email" placeholder="Email" required>
+              <input id="subject" type="text" placeholder="Tiêu đề">
+              <textarea id="message" placeholder="Nội dung" required></textarea>
+              <div style="display:flex;gap:8px">
+                <button class="btn" type="submit">Gửi</button>
+                <button type="button" class="btn ghost" onclick="clearForm()">Xóa</button>
+              </div>
+              <div id="formStatus" style="margin-top:8px;color:var(--muted);"></div>
+            </form>
+          </div>
+
+          <aside class="card">
+            <h4>Thông tin liên hệ</h4>
+            <p class="muted">Email: <a href="mailto:your-email@example.com">your-email@example.com</a></p>
+            <p class="muted">Địa chỉ (tùy chọn): Thành phố, Tỉnh</p>
+            <p class="muted">Mạng xã hội: <a href="#">LinkedIn</a> · <a href="#">ResearchGate</a></p>
+
+            <div style="margin-top:12px">
+              <strong>Ghi chú:</strong>
+              <p class="muted" style="margin:6px 0 0">Form này sử dụng JavaScript để tiền xử lý. Để gửi thật, tích hợp API mail server hoặc dùng mailto trực tiếp.</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      © <span id="yr"></span> ThS. Nguyễn Tấn Đạt — Công nghệ Sinh học Nông nghiệp · <span class="muted">Trang demo</span>
+    </footer>
+  </div>
+
+  <script>
+    // set year
+    document.getElementById('yr').innerText = new Date().getFullYear();
+
+    function clearForm(){
+      document.getElementById('contactForm').reset();
+      document.getElementById('formStatus').innerText='';
+    }
+
+    function handleSubmit(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const subject = document.getElementById('subject').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      if(!name || !email || !message){
+        document.getElementById('formStatus').innerText = 'Vui lòng điền đầy đủ thông tin.';
+        return false;
+      }
+
+      // Simulate sending: replace with real API call or mail server integration.
+      document.getElementById('formStatus').innerText = 'Đang gửi...';
+      setTimeout(()=>{
+        document.getElementById('formStatus').innerText = 'Gửi thành công. Cảm ơn bạn!';
+        document.getElementById('contactForm').reset();
+      },900);
+
+      return false;
+    }
+  </script>
+
+  <!--
+    HƯỚNG DẪN TRIỂN KHAI:
+    - Thay file ảnh chân dung ở phần .portrait
+    - Cập nhật đường dẫn assets/Nguyen_Tan_Dat_CV.pdf với file CV thực tế
+    - Tích hợp gửi form bằng API (ví dụ Netlify Forms, Formspree, hoặc mail server) để nhận email thực tế
+    - Thay các nội dung nghiên cứu/tiểu sử/hyperlink bằng bài báo/PDF thật
+  -->
+</body>
+</html>
